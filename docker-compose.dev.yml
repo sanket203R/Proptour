@@ -1,0 +1,30 @@
+# docker-compose.dev.yml
+# Use for LOCAL DEVELOPMENT:  docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+#
+# Differences vs production compose:
+#  • Backend uses nodemon (hot-reload on code changes)
+#  • Frontend uses CRA dev server (port 3000) with hot-reload
+#  • Volumes mount source code into containers
+
+version: "3.9"
+
+services:
+  backend:
+    command: npx nodemon server.js
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      target: builder         # stop at builder stage (no nginx)
+    command: ["npm", "start"]
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./frontend/src:/app/src

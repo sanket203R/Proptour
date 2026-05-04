@@ -1,0 +1,40 @@
+/* src/components/properties/PropertyCard.css */
+.prop-card { position: relative; }
+
+.prop-card-img-wrap {
+  display: block; position: relative; overflow: hidden;
+  height: 220px; background: var(--border);
+}
+.prop-card-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.prop-card:hover .prop-card-img-wrap img { transform: scale(1.05); }
+.prop-card-no-img {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #e8e0d5, #d5c9bb); color: var(--text-muted);
+}
+
+.prop-status { position: absolute; top: 12px; left: 12px; }
+.prop-featured {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--accent); color: var(--primary);
+  font-size: 0.72rem; font-weight: 700; padding: 3px 10px;
+  border-radius: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.prop-card-body { padding: 20px; }
+.prop-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-light); margin-bottom: 4px; }
+.prop-title { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.3; }
+.prop-title a:hover { color: var(--primary-light); }
+.prop-location { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px; }
+
+.prop-stats {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 16px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.prop-stats span { display: flex; align-items: center; gap: 4px; font-size: 0.82rem; color: var(--text-muted); }
+
+.prop-footer { display: flex; align-items: center; justify-content: space-between; }
+.prop-price { font-size: 1.15rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }

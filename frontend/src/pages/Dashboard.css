@@ -1,0 +1,51 @@
+/* src/pages/Dashboard.css */
+.dash-cloud-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; margin-bottom: 36px;
+}
+.cloud-info-card {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  padding: 20px; border: 1.5px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.cloud-info-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cloud-info-card h4 { font-size: 0.92rem; font-family: 'DM Sans', sans-serif; font-weight: 700; margin-bottom: 5px; }
+.cloud-info-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+.dash-stats {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 36px;
+}
+.stat-card {
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  padding: 24px 20px; text-align: center;
+  border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.stat-icon { margin-bottom: 8px; display: flex; justify-content: center; }
+.stat-value { font-size: 2rem; font-family: 'Playfair Display', serif; font-weight: 700; margin-bottom: 4px; }
+.stat-label { font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+.dash-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.dash-section-header h2 { font-size: 1.4rem; }
+
+.dash-properties-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+.dash-empty { text-align: center; padding: 60px 24px; }
+.dash-empty svg { display: block; margin: 0 auto 20px; color: var(--border); }
+.dash-empty h3 { margin-bottom: 20px; color: var(--text-muted); }
+
+.client-dashboard { display: flex; justify-content: center; }
+.client-welcome {
+  max-width: 520px; text-align: center;
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  padding: 48px 40px; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.client-welcome svg { color: var(--primary); margin-bottom: 20px; }
+.client-welcome h2 { margin-bottom: 14px; }
+.client-welcome p { color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; }

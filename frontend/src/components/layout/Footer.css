@@ -1,0 +1,16 @@
+/* Footer.css */
+.footer { background: var(--primary); color: rgba(255,255,255,0.8); padding: 48px 0 0; margin-top: 64px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.footer-brand .brand-row { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; margin-bottom: 12px; }
+.footer-brand .brand-row svg { color: var(--accent); }
+.footer-brand strong { color: var(--accent); }
+.footer-brand p { font-size: 0.9rem; line-height: 1.6; max-width: 280px; margin-bottom: 16px; }
+.footer-contact { display: flex; flex-direction: column; gap: 8px; }
+.footer-contact span { font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+.footer-contact svg { color: var(--accent); flex-shrink: 0; }
+.footer-col h4 { color: var(--accent); margin-bottom: 16px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: 'DM Sans', sans-serif; font-weight: 700; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col li a { font-size: 0.9rem; color: rgba(255,255,255,0.75); transition: color 0.2s; }
+.footer-col li a:hover { color: var(--accent); }
+.footer-bottom { text-align: center; padding: 20px 0; font-size: 0.85rem; opacity: 0.6; }
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }

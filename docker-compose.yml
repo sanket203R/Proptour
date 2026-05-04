@@ -1,0 +1,73 @@
+# docker-compose.yml
+# ─────────────────────────────────────────────────────────────────────────────
+#  PropTour — Full Stack Docker Compose
+#  Services:
+#    mongo    → MongoDB (local dev database)
+#    backend  → Node.js / Express API
+#    frontend → React app served by Nginx (proxies /api to backend)
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+
+  # ── MongoDB ───────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7.0
+    container_name: proptour_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: proptour
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - proptour_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  # ── Backend API ───────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: proptour_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+      - MONGO_URI=mongodb://mongo:27017/proptour
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - proptour_net
+    volumes:
+      - ./backend:/app
+      - /app/node_modules   # prevent host node_modules override
+
+  # ── Frontend (React + Nginx) ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: proptour_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - proptour_net
+
+networks:
+  proptour_net:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    driver: local

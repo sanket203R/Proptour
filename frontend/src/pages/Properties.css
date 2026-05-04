@@ -1,0 +1,28 @@
+/* src/pages/Properties.css */
+.prop-toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
+.prop-search { flex: 1; position: relative; display: flex; align-items: center; }
+.prop-search svg { position: absolute; left: 14px; color: var(--text-muted); }
+.prop-search .form-control { padding-left: 44px; }
+
+.filter-panel {
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border); padding: 24px;
+  margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+.properties-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-bottom: 32px; }
+
+.empty-state { text-align: center; padding: 80px 24px; }
+.empty-state svg { display: block; margin: 0 auto 20px; color: var(--border); }
+.empty-state h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.empty-state p { color: var(--text-muted); margin-bottom: 24px; }
+
+.pagination { display: flex; justify-content: center; gap: 8px; padding-bottom: 40px; }
+.page-btn {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  font-weight: 600; font-size: 0.9rem; color: var(--text);
+  transition: all 0.2s;
+}
+.page-btn:hover, .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }

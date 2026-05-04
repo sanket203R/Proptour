@@ -1,0 +1,84 @@
+/* src/components/layout/Navbar.css */
+.navbar {
+  background: var(--primary);
+  position: sticky; top: 0; z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+
+.navbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  color: #fff; font-size: 1.4rem; font-family: 'Playfair Display', serif;
+  letter-spacing: -0.02em;
+}
+.navbar-brand strong { color: var(--accent); }
+.navbar-brand svg { color: var(--accent); }
+
+.navbar-links {
+  display: flex; align-items: center; gap: 8px;
+  list-style: none;
+}
+
+.navbar-links a {
+  color: rgba(255,255,255,0.85);
+  padding: 8px 14px; border-radius: 8px;
+  font-size: 0.92rem; font-weight: 500;
+  display: flex; align-items: center;
+  transition: all 0.2s;
+}
+.navbar-links a:hover, .navbar-links a.active {
+  color: #fff; background: rgba(255,255,255,0.12);
+}
+
+.navbar-links .btn-outline {
+  border-color: rgba(255,255,255,0.5); color: #fff;
+}
+.navbar-links .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+.navbar-links .btn-primary {
+  background: var(--accent); color: var(--primary);
+}
+.navbar-links .btn-primary:hover { background: var(--accent-light); }
+
+.btn-sm { padding: 8px 18px; font-size: 0.88rem; }
+
+.navbar-user {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  padding: 6px 12px 6px 10px; border-radius: 24px;
+}
+.user-badge {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  background: var(--accent); color: var(--primary);
+  padding: 2px 8px; border-radius: 10px; letter-spacing: 0.05em;
+}
+.user-name { color: #fff; font-size: 0.9rem; font-weight: 500; }
+.btn-icon {
+  background: transparent; border: none; color: rgba(255,255,255,0.7);
+  display: flex; align-items: center; padding: 4px;
+  transition: color 0.2s; border-radius: 6px;
+}
+.btn-icon:hover { color: #fff; background: rgba(255,255,255,0.15); }
+
+.hamburger {
+  display: none; background: transparent; color: #fff; padding: 6px;
+  border-radius: 8px; transition: background 0.2s;
+}
+.hamburger:hover { background: rgba(255,255,255,0.12); }
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .navbar-links {
+    display: none; flex-direction: column; gap: 4px;
+    position: absolute; top: 68px; left: 0; right: 0;
+    background: var(--primary); padding: 16px 24px 24px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .navbar-links.open { display: flex; }
+  .navbar-links li { width: 100%; }
+  .navbar-links a { width: 100%; }
+}

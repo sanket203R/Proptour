@@ -1,0 +1,21 @@
+/* src/pages/UploadProperty.css */
+.upload-form { max-width: 860px; }
+.form-section {
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  padding: 28px 32px; margin-bottom: 24px;
+  border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.form-section h2 { font-size: 1.05rem; font-family: 'DM Sans', sans-serif; font-weight: 700; margin-bottom: 20px; color: var(--primary); padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+textarea.form-control { resize: vertical; }
+@media(max-width: 600px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } .form-grid-2 .form-group[style], .form-grid-3 .form-group[style] { grid-column: auto !important; } }
+
+.amenities-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.amenity-btn {
+  padding: 7px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  transition: all 0.2s;
+}
+.amenity-btn:hover { border-color: var(--primary); color: var(--primary); }
+.amenity-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
